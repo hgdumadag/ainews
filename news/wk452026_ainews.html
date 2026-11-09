@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Executive Briefing — Week of Nov 2–8, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Serif+4:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0e12;--bg-card:#13161c;--bg-card-hover:#191d25;--bg-expanded:#151820;
+  --border:#1f2430;--border-accent:#2a3040;
+  --text:#e8eaf0;--text-muted:#8891a5;--text-dim:#5a6275;
+  --accent:#c9a44c;--accent-light:#e0c06a;--accent-dim:rgba(201,164,76,0.12);
+  --red:#e05555;--red-dim:rgba(224,85,85,0.12);
+  --green:#4caf7c;--green-dim:rgba(76,175,124,0.12);
+  --blue:#5b8def;--blue-dim:rgba(91,141,239,0.12);
+  --purple:#9b7ae0;--purple-dim:rgba(155,122,224,0.12);
+  --cyan:#4dc9c9;--cyan-dim:rgba(77,201,201,0.12);
+  --orange:#e08a3c;--orange-dim:rgba(224,138,60,0.12);
+  --hero-grad-start:#12151c;--nav-bg:rgba(12,14,18,0.92);
+  --hero-glow-a:rgba(201,164,76,0.06);--hero-glow-b:rgba(91,141,239,0.04);
+  --panel-action-bg:rgba(76,175,124,0.06);--panel-action-border:rgba(76,175,124,0.15);
+  --panel-risk-bg:rgba(224,85,85,0.06);--panel-risk-border:rgba(224,85,85,0.15);
+  --panel-li-border:rgba(255,255,255,0.04);--shadow-card:rgba(0,0,0,0.3);
+  --overlay-bg:rgba(0,0,0,0.75);--noise-opacity:0.03;
+}
+[data-theme="light"]{
+  --bg:#f4f6f9;--bg-card:#ffffff;--bg-card-hover:#f0f4f8;--bg-expanded:#ffffff;
+  --border:#d8dde6;--border-accent:#c0c8d4;
+  --text:#1a2332;--text-muted:#4a5568;--text-dim:#8896a8;
+  --accent:#135EAB;--accent-light:#1a74d0;--accent-dim:rgba(19,94,171,0.10);
+  --red:#c53030;--red-dim:rgba(197,48,48,0.08);
+  --green:#04955F;--green-dim:rgba(4,149,95,0.08);
+  --blue:#135EAB;--blue-dim:rgba(19,94,171,0.08);
+  --purple:#6b46c1;--purple-dim:rgba(107,70,193,0.08);
+  --cyan:#0d9488;--cyan-dim:rgba(13,148,136,0.08);
+  --orange:#c05621;--orange-dim:rgba(192,86,33,0.08);
+  --hero-grad-start:#e8edf4;--nav-bg:rgba(244,246,249,0.94);
+  --hero-glow-a:rgba(19,94,171,0.06);--hero-glow-b:rgba(4,149,95,0.05);
+  --panel-action-bg:rgba(4,149,95,0.06);--panel-action-border:rgba(4,149,95,0.18);
+  --panel-risk-bg:rgba(197,48,48,0.05);--panel-risk-border:rgba(197,48,48,0.15);
+  --panel-li-border:rgba(0,0,0,0.06);--shadow-card:rgba(19,94,171,0.08);
+  --overlay-bg:rgba(255,255,255,0.82);--noise-opacity:0.015;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;transition:background .4s ease}
+body{font-family:'DM Sans',sans-serif;line-height:1.65;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:var(--noise-opacity,1)}
+body,.hero,.nav-strip,.card,.modal,.exec-strip,.metric,.modal-csuite,.panel,.footer,.theme-toggle,.nav-btn{transition:background .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 24px 56px;background:linear-gradient(180deg,var(--hero-grad-start) 0%,var(--bg) 100%)}
+.hero::before{content:'';position:absolute;left:-20%;top:-50%;width:140%;height:200%;background:radial-gradient(ellipse at 30% 20%,var(--hero-glow-a) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,var(--hero-glow-b) 0%,transparent 50%);pointer-events:none}
+.hero-inner{position:relative;max-width:1100px;margin:0 auto}
+.hero-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.hero-label::before{content:'';width:24px;height:1px;background:var(--accent)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.1;margin-bottom:18px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-family:'Source Serif 4',serif;font-size:18px;font-weight:300;color:var(--text-muted);max-width:760px;margin-bottom:36px}
+.metrics-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;max-width:1100px}
+.metric{background:var(--bg-card);padding:18px 16px;text-align:center}
+.metric-value{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.metric-label{font-size:11px;line-height:1.45;color:var(--text-dim);text-align:left}
+
+/* nav */
+.nav-strip{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 24px}
+.nav-wrapper{display:flex;align-items:center;max-width:1100px;margin:0 auto}
+.nav-scroll-btn{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-muted);cursor:pointer;opacity:0;pointer-events:none;flex:none;font-size:16px;line-height:1;transition:opacity .2s}
+.nav-scroll-btn.visible{opacity:1;pointer-events:auto}
+.nav-scroll-area{position:relative;flex:1;overflow:hidden;margin:0 6px}
+.nav-scroll-area::before,.nav-scroll-area::after{content:'';position:absolute;top:0;bottom:0;width:28px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+.nav-scroll-area::before{left:0;background:linear-gradient(90deg,var(--bg,#0c0e12),transparent)}
+.nav-scroll-area::after{right:0;background:linear-gradient(-90deg,var(--bg,#0c0e12),transparent)}
+.nav-scroll-area.fade-left::before,.nav-scroll-area.fade-right::after{opacity:1}
+.nav-inner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-btn{flex:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--text-muted);background:transparent;border:1px solid transparent;border-radius:6px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.nav-btn:hover{color:var(--text);background:var(--bg-card)}
+.nav-btn.active{color:var(--accent);background:var(--accent-dim);border-color:var(--border-accent)}
+.theme-toggle{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);margin-left:8px;position:relative;cursor:pointer;flex:none;color:var(--text)}
+.theme-toggle span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;transition:opacity .3s,transform .3s}
+.theme-toggle .icon-sun{opacity:0;transform:rotate(-90deg) scale(.5)}
+.theme-toggle .icon-moon{opacity:1;transform:rotate(0) scale(1)}
+[data-theme="light"] .theme-toggle .icon-sun{opacity:1;transform:rotate(0) scale(1)}
+[data-theme="light"] .theme-toggle .icon-moon{opacity:0;transform:rotate(90deg) scale(.5)}
+
+/* main */
+.main{max-width:1100px;margin:0 auto;padding:32px 24px 64px}
+.exec-strip{background:var(--accent-dim);border:1px solid var(--border-accent);border-radius:12px;padding:22px 26px;margin-bottom:40px}
+.exec-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.exec-strip p{font-family:'Source Serif 4',serif;font-size:15px;color:var(--text)}
+.section{margin-bottom:44px;animation:fadeUp .5s ease both}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.section-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600}
+.section-count{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);border:1px solid var(--border);border-radius:20px;padding:3px 10px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{position:relative;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;cursor:pointer;overflow:hidden;transition:all .25s ease;display:flex;flex-direction:column}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;opacity:0;transition:opacity .25s}
+.card:hover{background:var(--bg-card-hover);transform:translateY(-2px);box-shadow:0 8px 32px var(--shadow-card)}
+.card:hover::before{opacity:1}
+.card-date{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+.card-headline{font-family:'Source Serif 4',serif;font-size:16px;font-weight:600;line-height:1.35;margin-bottom:8px}
+.card-summary{font-size:13px;color:var(--text-muted);margin-bottom:14px;flex:1}
+.card-tags{display:flex;gap:6px;margin-bottom:12px}
+.tag{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.5px;padding:2px 8px;border-radius:4px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center}
+.card-risk-badge{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.card-expand-hint{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:1px}
+
+/* committee */
+.committee-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cm-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.cm-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:12px}
+.cm-list{list-style:none}
+.cm-list li{padding:12px 0;border-bottom:1px solid var(--panel-li-border);font-family:'Source Serif 4',serif;font-size:13.5px;color:var(--text)}
+.cm-list li:last-child{border-bottom:none}
+.cm-trigger{display:block;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text-muted);margin-top:4px}
+.cm-note{font-size:12px;color:var(--text-dim);margin-top:12px}
+.cm-chip{display:inline-block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border-accent);border-radius:20px;padding:3px 10px;cursor:pointer;transition:all .2s}
+.cm-chip:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+.cm-owner{margin-right:6px}
+
+/* color classes */
+.c-gold{color:var(--accent)}.c-red{color:var(--red)}.c-green{color:var(--green)}.c-blue{color:var(--blue)}.c-purple{color:var(--purple)}.c-cyan{color:var(--cyan)}.c-orange{color:var(--orange)}
+.bg-gold{background:var(--accent-dim);color:var(--accent)}.bg-red{background:var(--red-dim);color:var(--red)}.bg-green{background:var(--green-dim);color:var(--green)}.bg-blue{background:var(--blue-dim);color:var(--blue)}.bg-purple{background:var(--purple-dim);color:var(--purple)}.bg-cyan{background:var(--cyan-dim);color:var(--cyan)}.bg-orange{background:var(--orange-dim);color:var(--orange)}
+.bar-gold::before{background:var(--accent)}.bar-red::before{background:var(--red)}.bar-green::before{background:var(--green)}.bar-blue::before{background:var(--blue)}.bar-purple::before{background:var(--purple)}.bar-cyan::before{background:var(--cyan)}.bar-orange::before{background:var(--orange)}
+.icon-gold{background:var(--accent-dim);color:var(--accent)}.icon-red{background:var(--red-dim);color:var(--red)}.icon-green{background:var(--green-dim);color:var(--green)}.icon-blue{background:var(--blue-dim);color:var(--blue)}.icon-purple{background:var(--purple-dim);color:var(--purple)}.icon-cyan{background:var(--cyan-dim);color:var(--cyan)}.icon-orange{background:var(--orange-dim);color:var(--orange)}
+.owner{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-right:6px;display:inline-block;vertical-align:middle}
+.owner-ceo{background:var(--accent-dim);color:var(--accent)}.owner-cfo{background:var(--green-dim);color:var(--green)}.owner-cio{background:var(--blue-dim);color:var(--blue)}.owner-gc{background:var(--purple-dim);color:var(--purple)}.owner-ciso{background:var(--red-dim);color:var(--red)}.owner-chro{background:var(--orange-dim);color:var(--orange)}
+
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:var(--overlay-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 16px}
+.modal-overlay.active{display:flex;animation:fadeIn .2s ease}
+.modal{background:var(--bg-expanded);border:1px solid var(--border-accent);border-radius:16px;max-width:800px;width:100%;animation:slideUp .3s ease;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal-top-bar{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--border)}
+.modal-category{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.modal-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-muted);cursor:pointer;font-size:14px}
+.modal-close:hover{color:var(--text)}
+.modal-body{padding:28px}
+.modal-headline{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.25;margin-bottom:8px}
+.modal-date{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:20px}
+.modal-content{font-family:'Source Serif 4',serif;font-size:15px;line-height:1.75;color:var(--text-muted);margin-bottom:24px}
+.modal-content p{margin-bottom:14px}
+.modal-content strong{color:var(--text);font-weight:600}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.panel{border-radius:12px;padding:18px 20px}
+.panel-action{background:var(--panel-action-bg);border:1px solid var(--panel-action-border)}
+.panel-risk{background:var(--panel-risk-bg);border:1px solid var(--panel-risk-border)}
+.panel-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.panel-action .panel-label{color:var(--green)}.panel-risk .panel-label{color:var(--red)}
+.panel-list{list-style:none}
+.panel-list li{font-family:'Source Serif 4',serif;font-size:13.5px;color:var(--text-muted);padding:9px 0;border-bottom:1px solid var(--panel-li-border)}
+.panel-list li:last-child{border-bottom:none}
+.panel-risk .panel-list li{position:relative;padding-left:16px}
+.panel-risk .panel-list li::before{content:'';position:absolute;left:0;top:17px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.modal-csuite{background:var(--accent-dim);border:1px solid var(--border-accent);border-radius:12px;padding:18px 22px;margin-bottom:24px}
+.modal-csuite-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.modal-csuite p{font-family:'Source Serif 4',serif;font-size:14px;color:var(--text)}
+.modal-links-label,.modal-related-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px}
+.modal-link-list{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.modal-link{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text-muted);font-size:13px;background:var(--bg-card);transition:all .2s}
+.modal-link:hover{border-color:var(--accent);color:var(--text)}
+.modal-link-source{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);flex:none;max-width:140px}
+.modal-link span:nth-child(2){flex:1}
+.modal-link-arrow{color:var(--text-dim);flex:none}
+.related-chips{display:flex;flex-wrap:wrap;gap:8px}
+.related-chip{font-size:12px;color:var(--text-muted);border:1px solid var(--border-accent);border-radius:20px;padding:6px 14px;cursor:pointer;transition:all .2s}
+.related-chip:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+
+.footer{border-top:1px solid var(--border);padding:28px 24px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--text-dim);line-height:1.8}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* light-theme rules */
+[data-theme="light"] .hero h1 span,[data-theme="light"] .metric-value{background:linear-gradient(135deg,#135EAB,#04955F);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+[data-theme="light"] .metrics-bar{background:linear-gradient(135deg,#135EAB,#04955F)}
+[data-theme="light"] .metric{background:rgba(255,255,255,.95)}
+[data-theme="light"] .metric:hover{background:#fff}
+[data-theme="light"] .exec-strip,[data-theme="light"] .modal-csuite{background:linear-gradient(135deg,rgba(19,94,171,.06),rgba(4,149,95,.06))}
+[data-theme="light"] .bg-gold{background:rgba(19,94,171,.10);color:#135EAB}
+[data-theme="light"] .bg-red{background:rgba(255,156,163,.20);color:#b83240}
+[data-theme="light"] .bg-green{background:rgba(4,149,95,.10);color:#04955F}
+[data-theme="light"] .bg-blue{background:rgba(100,203,192,.15);color:#0a7a6e}
+[data-theme="light"] .bg-purple{background:rgba(107,70,193,.10);color:#6b46c1}
+[data-theme="light"] .bg-cyan{background:rgba(100,203,192,.15);color:#0d9488}
+[data-theme="light"] .bg-orange{background:rgba(244,244,49,.15);color:#8a6d00}
+[data-theme="light"] .bar-gold::before{background:linear-gradient(180deg,#135EAB,#04955F)}
+[data-theme="light"] .bar-blue::before{background:#135EAB}
+[data-theme="light"] .bar-green::before{background:#04955F}
+[data-theme="light"] .bar-red::before{background:#FF9CA3}
+[data-theme="light"] .bar-purple::before{background:#6b46c1}
+[data-theme="light"] .bar-cyan::before{background:#64CBC0}
+[data-theme="light"] .bar-orange::before{background:#F4F431}
+[data-theme="light"] .icon-gold{background:rgba(19,94,171,.10)}
+[data-theme="light"] .icon-green{background:rgba(4,149,95,.10)}
+[data-theme="light"] .icon-blue{background:rgba(100,203,192,.12)}
+[data-theme="light"] .icon-red{background:rgba(255,156,163,.15)}
+[data-theme="light"] .icon-purple{background:rgba(107,70,193,.10)}
+[data-theme="light"] .icon-cyan{background:rgba(100,203,192,.12)}
+[data-theme="light"] .icon-orange{background:rgba(244,244,49,.15)}
+[data-theme="light"] .owner-ceo{background:rgba(19,94,171,.10);color:#135EAB}
+[data-theme="light"] .owner-cfo{background:rgba(4,149,95,.10);color:#04955F}
+[data-theme="light"] .owner-cio{background:rgba(100,203,192,.15);color:#0a7a6e}
+[data-theme="light"] .owner-gc{background:rgba(107,70,193,.10);color:#6b46c1}
+[data-theme="light"] .owner-ciso{background:rgba(255,156,163,.15);color:#b83240}
+[data-theme="light"] .owner-chro{background:rgba(244,244,49,.15);color:#8a6d00}
+[data-theme="light"] .nav-btn.active{background:linear-gradient(135deg,rgba(19,94,171,.10),rgba(4,149,95,.08));color:#135EAB}
+[data-theme="light"] .card{box-shadow:0 1px 3px rgba(0,0,0,.04)}
+[data-theme="light"] .card:hover{box-shadow:0 8px 32px rgba(19,94,171,.10)}
+[data-theme="light"] .modal{box-shadow:0 20px 60px rgba(0,0,0,.15)}
+[data-theme="light"] .related-chip:hover{background:rgba(19,94,171,.08);border-color:#135EAB;color:#135EAB}
+[data-theme="light"] .hero-label{color:#04955F}
+[data-theme="light"] .hero-label::before{background:linear-gradient(90deg,#135EAB,#04955F);width:32px;height:2px}
+[data-theme="light"] .nav-scroll-area::before{background:linear-gradient(90deg,rgba(244,246,249,.95),transparent)}
+[data-theme="light"] .nav-scroll-area::after{background:linear-gradient(-90deg,rgba(244,246,249,.95),transparent)}
+
+@media(max-width:768px){
+  .hero{padding:48px 16px 36px}.nav-strip{padding:8px 12px}.main{padding:24px 16px 48px}
+  .metrics-bar{grid-template-columns:1fr}.cards-grid{grid-template-columns:1fr}
+  .modal-body{padding:20px}.modal-top-bar{padding:14px 20px}.modal-headline{font-size:22px}
+}
+@media(max-width:640px){.panel-grid,.committee-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-label" id="hero-label"></div>
+    <h1 id="hero-title"></h1>
+    <p class="hero-sub" id="hero-sub"></p>
+    <div class="metrics-bar" id="metrics-bar"></div>
+  </div>
+</header>
+
+<nav class="nav-strip">
+  <div class="nav-wrapper">
+    <button class="nav-scroll-btn" id="nav-scroll-left" aria-label="Scroll topics left">‹</button>
+    <div class="nav-scroll-area" id="nav-scroll-area">
+      <div class="nav-inner" id="nav-inner"></div>
+    </div>
+    <button class="nav-scroll-btn" id="nav-scroll-right" aria-label="Scroll topics right">›</button>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="exec-strip">
+    <div class="exec-label">⚡ 30-second executive summary</div>
+    <p id="exec-summary"></p>
+  </div>
+  <div id="content-area"></div>
+</main>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-top-bar">
+      <div class="modal-category" id="modal-category"></div>
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2 class="modal-headline" id="modal-headline"></h2>
+      <div class="modal-date" id="modal-date"></div>
+      <div class="modal-content" id="modal-content"></div>
+      <div class="panel-grid" id="panel-grid"></div>
+      <div class="modal-csuite" id="modal-csuite">
+        <div class="modal-csuite-label">⚡ Bottom Line</div>
+        <p id="modal-csuite-text"></p>
+      </div>
+      <div class="modal-links">
+        <div class="modal-links-label">Sources &amp; Further Reading</div>
+        <div class="modal-link-list" id="modal-link-list"></div>
+      </div>
+      <div class="modal-related" id="modal-related">
+        <div class="modal-related-label">Related Topics</div>
+        <div class="related-chips" id="related-chips"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" id="footer"></footer>
+
+<script>
+const meta = {
+  period: "Week of Nov 2–8, 2026",
+  verified: "Nov 9, 2026",
+  label: "AI Executive Briefing · Edition of Nov 8, 2026",
+  title: "Capital Markets Tested <span>the AI Buildout</span>",
+  subtitle: "Anthropic's amended S-1 disclosed about $895.4B of committed spend, the Nasdaq fell 5.5% in a selloff led by AI data-centre stocks, and local votes in 10 US states skewed against data-centre development.",
+  summary: "Anthropic filed Amendment No. 1 to its Form S-1 on 2 November. It shows nine-month revenue of $33.2B and about $895.4B of committed spend, and the price range is still blank. On 5 November the Nasdaq Composite fell 5.5% and the S&amp;P 500 fell 4.4% in a selloff that an index table said was led by stocks tied to the buildout of AI data centers. Challenger reports that AI was cited for 1,265 of October's 43,994 announced US job cuts, its lowest monthly total this year."
+};
+
+const metrics = [
+  { value: "$33.2B", label: "Anthropic revenue for the nine months ended 30 September 2026, up from $2.5B a year earlier, per its amended S-1 (unaudited interim figures)" },
+  { value: "~$895.4B", label: "Anthropic's \"aggregate committed spend\" under purchase commitments and lease agreements, as of and after 30 September 2026, substantially all for compute and infrastructure, per the amended S-1" },
+  { value: "-5.5%", label: "Nasdaq Composite close on 5 November 2026 (to 24,315), in a selloff \"led by stocks tied to the buildout of AI data centers\"" },
+  { value: "10 states", label: "US states where voters decided local ballot measures on data-centre development on 3 November; results \"almost unanimously skewed against\", per Venable (counts of measures differ by source)" },
+  { value: "43,994", label: "Job cuts announced by US-based employers in October 2026; AI was cited for 1,265 of them, its lowest monthly total this year" }
+];
+
+const sections = [
+  {
+    id: "funding", title: "Funding & M&A", icon: "💰", iconClass: "icon-green",
+    cards: [
+      {
+        id: "anthropic-s1-amendment", cid: "C-01", /* C-01 */
+        date: "Nov 2, 2026",
+        headline: "Anthropic's amended S-1: $33.2B nine-month revenue, $895.4B committed spend",
+        summary: "Amendment No. 1, filed 2 Nov, shows $33.2B revenue for the nine months to 30 Sep and about $895.4B of committed spend. The price range is still blank.",
+        tags: [["CFO", "bg-green"], ["CIO", "bg-blue"]],
+        barClass: "bar-gold", riskLevel: "MEDIUM", riskClass: "bg-orange",
+        category: "FUNDING & M&A", catColor: "c-gold",
+        content: `<p>Since last edition's report on Anthropic's public S-1, the company filed <strong>Amendment No. 1</strong> on <strong>2 November 2026</strong>. The cover reads "As filed with the Securities and Exchange Commission on November 2, 2026". The offering price is shown as "between $ and $", so there is still <strong>no price range and no share count</strong>.</p>
+<p>For the nine months ended 30 September 2026, the summary data show revenue of <strong>$33,242 million</strong> (2025: $2,545 million), an operating loss of <strong>$1,260 million</strong> (2025: $5,224 million) and a net loss of <strong>$104,039 million</strong> (2025: $25,107 million). Most of the net loss is a change in fair value of convertible notes, derivative liabilities and SAFEs, <strong>$94,324 million</strong> (2025: $20,107 million). The filing says the data come "from our unaudited interim consolidated financial statements included elsewhere in this prospectus".</p>
+<p>"As of and subsequent to September 30, 2026", Anthropic has purchase commitments and lease agreements "with an aggregate committed spend of approximately <strong>$895.4 billion</strong>", substantially all related to compute and infrastructure. Let's Data Science, citing CNBC, reports third-quarter revenue of "roughly $17 billion" and a third-quarter net loss of $23.29 billion. IPOScoop, citing Bloomberg, says third-quarter revenue was "nearly 12 times" the year-ago period.</p>`,
+        actions: [
+          { owner: "CFO", ownerClass: "owner-cfo", text: "Ask Procurement to map direct and indirect Claude and Anthropic-model use across group units and cloud providers, with a first view for the committee within 30 days." },
+          { owner: "CIO", ownerClass: "owner-cio", text: "Identify any group production workload that depends on a single AI model provider, and record a substitution option for each one the CIO rates as material." },
+          { owner: "CFO", ownerClass: "owner-cfo", text: "Quote the $1.26B operating loss rather than the net loss when summarising these results, and label every figure \"disclosed, unaudited interim\"." }
+        ],
+        risks: [
+          { text: "Vendor concentration: about $895.4B of committed spend, mostly for compute and infrastructure, sits against $33.2B of nine-month revenue." },
+          { text: "Disclosure status: this is an amendment with a blank price range and unaudited interim figures, and terms can still change before any listing." },
+          { text: "Comparability: the commitments figure is not comparable with figures reported in earlier editions, which used different dates and scope." }
+        ],
+        csuite: "Anthropic's amended filing puts about $895.4B of committed compute and infrastructure spend beside $33.2B of nine-month revenue. For JG Summit the issue is supplier concentration and continuity if the group uses Claude directly or through its cloud vendors. No direct group exposure has been established.",
+        links: [
+          { source: "SEC EDGAR", title: "Anthropic PBC, Amendment No. 1 to Form S-1, filed 2 Nov 2026", url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm" },
+          { source: "CNBC", title: "Anthropic reports $17 billion in Q3 revenue, purchase commitments of $895.4 billion in revised S-1", url: "https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html" },
+          { source: "Let's Data Science", title: "Anthropic reports $17 billion Q3 revenue in amended S-1", url: "https://letsdatascience.com/news/anthropic-reports-17-billion-q3-revenue-in-amended-s-1-9b752413" },
+          { source: "IPOScoop", title: "The IPO Buzz: November Starts Slow with U.S. Elections & Anthropic in Focus", url: "https://www.iposcoop.com/?p=39689" }
+        ],
+        related: ["nasdaq-ai-selloff"]
+      }
+    ]
+  },
+  {
+    id: "markets", title: "Market Impact", icon: "📉", iconClass: "icon-red",
+    cards: [
+      {
+        id: "nasdaq-ai-selloff", cid: "C-02", /* C-02 */
+        date: "Nov 5, 2026",
+        headline: "US stocks fall on 5 Nov in AI data-centre selloff; Nasdaq closes down 5.5%",
+        summary: "The Nasdaq fell 5.5% to 24,315, the S&P 500 4.4% and the Dow 3.4%, in a selloff an index table said was led by AI data-centre stocks, per La Nacion's table.",
+        tags: [["CFO", "bg-green"], ["CEO", "bg-gold"]],
+        barClass: "bar-red", riskLevel: "MEDIUM", riskClass: "bg-orange",
+        category: "MARKET IMPACT", catColor: "c-red",
+        content: `<p>According to an index table republished by La Nacion, on Thursday <strong>5 November 2026</strong> the Nasdaq Composite fell 1,421.52 points, or <strong>5.5%</strong>, to 24,315. The S&amp;P 500 fell 334.89 points, or <strong>4.4%</strong>, to 7,353.73, its worst drop since April 2025. The Dow fell 1,833.06 points, or <strong>3.4%</strong>, to 51,523.06. The same table puts the Nasdaq down 4.4% for the week and up 4.6% for the year.</p>
+<p>The table says "A brutal sell-off swept through Wall Street, led by stocks tied to the buildout of AI data centers". It reports that investors worried about <strong>possible</strong> moratoriums on data centres following Democratic victories in the US midterm elections. explainx.ai, citing CNBC, gives the same 5.5% Nasdaq fall and notes that figures differ between outlets because they were taken at different points in the session. It also says "The election gave the market a reason, not necessarily the only one."</p>
+<p>Market effects in Asia were reported elsewhere but could not be verified this week, and no Philippine Stock Exchange index figure for 6 November was found. No source shows the group's own exposure to AI-linked equity moves.</p>`,
+        actions: [
+          { owner: "CFO", ownerClass: "owner-cfo", text: "Ask Treasury to list investments, pension assets and financing plans with material exposure to AI-linked equities, and to report the effect of a further fall, using a drawdown size the CFO sets." },
+          { owner: "CFO", ownerClass: "owner-cfo", text: "Check the financial-health reviews of AI-infrastructure suppliers whose funding depends on equity or debt markets." },
+          { owner: "CEO", ownerClass: "owner-ceo", text: "Ask management to tell the committee about any investment or financing decision planned before year-end that assumes stable AI-infrastructure valuations." }
+        ],
+        risks: [
+          { text: "Market: a one-day fall of this size may or may not persist; no source says which." },
+          { text: "Attribution: the stated cause is investor worry about possible moratoriums, not enacted policy, and explainx.ai says the election was not necessarily the only reason." },
+          { text: "Data gap: Asian and Philippine market effects were not verified, so the group's own read-across is unknown." }
+        ],
+        csuite: "The index table linked the selloff to worry about possible data-centre moratoriums after the US midterms, which suggests markets began pricing political risk to the data-centre buildout within two days of the vote. For JG Summit, the practical question is which holdings and suppliers depend on AI-infrastructure valuations staying high.",
+        links: [
+          { source: "La Nacion", title: "How major US stock indexes fared Thursday 11/5/2026", url: "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-1152026-nid05112026/" },
+          { source: "explainx.ai", title: "AI stocks crash Nov 5 2026: Nvidia, Micron, AMD, CoreWeave", url: "https://explainx.ai/blog/ai-stocks-crash-nov-5-2026-nvidia-micron-amd-coreweave-why-data-center-midterm-fears-bubble-2026" }
+        ],
+        related: ["data-centre-ballot-measures", "anthropic-s1-amendment"]
+      }
+    ]
+  },
+  {
+    id: "workforce", title: "Workforce Disruption", icon: "👥", iconClass: "icon-orange",
+    cards: [
+      {
+        id: "challenger-october-ai-cuts", cid: "C-04", /* C-04 */
+        date: "Nov 5, 2026",
+        headline: "Challenger: US job cuts 43,994 in October; AI cited for 1,265, a 2026 low",
+        summary: "US employers announced 43,994 cuts in October. AI was cited for 1,265, the lowest monthly total this year, and market conditions now lead the 2026 reasons.",
+        tags: [["CEO", "bg-gold"]],
+        barClass: "bar-orange", riskLevel: "LOW", riskClass: "bg-gold",
+        category: "WORKFORCE DISRUPTION", catColor: "c-orange",
+        content: `<p>Challenger, Gray &amp; Christmas says "U.S.-based employers announced <strong>43,994</strong> job cuts in October, up 2% from the 43,281 cuts announced in September." Its blog listing describes this as the lowest October total since 2023 and down 71% from a year earlier. "AI was cited for <strong>1,265</strong> cuts in October, its lowest monthly total this year."</p>
+<p>"AI has been cited in <strong>121,401</strong> job cut announcements so far in 2026, approximately 20% of all cuts." With 130,531 cuts so far this year, Challenger says "Market/Economic Conditions has overtaken Artificial Intelligence (AI) as the leading reason for job cuts in 2026". That reason led October with 16,407 cuts, 37% of the total. Technology leads all industries with 171,501 cuts announced through October.</p>
+<p>On hiring, employers announced plans to hire 444,692 workers in October, "up 57% from the 283,138 plans announced in October 2025". Seasonal hiring plans through October were 470,400, "up 26%". These are different measures. Andy Challenger: "This is a low-fire environment." The data cover US-based employers only.</p>`,
+        actions: [
+          { owner: "CHRO", ownerClass: "owner-chro", text: "Record, for each restructuring or role change, whether AI was a stated reason, using one written definition, starting with the next headcount review." },
+          { owner: "CEO", ownerClass: "owner-ceo", text: "Direct that group messaging on AI and jobs says what employers cited in announcements, not what caused the cuts." }
+        ],
+        risks: [
+          { text: "Interpretation: \"cited\" is the reason employers gave in announcements, not a measured cause." },
+          { text: "Scope: the data are US-only, with no Philippine read-across." },
+          { text: "Trend: one month at a 2026 low does not show the direction of AI-related cuts." }
+        ],
+        csuite: "AI is still cited in about a fifth of announced US cuts this year, but its monthly share has fallen. JG Summit should use the AI-and-jobs narrative with care in group communications, and say plainly that these are employer-stated reasons.",
+        links: [
+          { source: "Challenger, Gray & Christmas", title: "October Layoffs at Three-Year Low; Seasonal Hiring Plans Up 26%", url: "https://www.challengergray.com/blog/october-layoffs-at-three-year-low-seasonal-hiring-plans-up-26/" },
+          { source: "Challenger, Gray & Christmas", title: "Job cuts tag listing (entry of 5 Nov)", url: "https://www.challengergray.com/blog/tag/job-cuts/" },
+          { source: "TheStreet Pro", title: "October job cuts at 3 year low as focus turns to economic conditions", url: "https://pro.thestreet.com/market-commentary/october-job-cuts-at-3-year-low-as-focus-turns-to-economic-conditions" }
+        ],
+        related: []
+      }
+    ]
+  },
+  {
+    id: "infrastructure", title: "Hardware & Infrastructure", icon: "⚙️", iconClass: "icon-blue",
+    cards: [
+      {
+        id: "data-centre-ballot-measures", cid: "C-03", /* C-03 */
+        date: "Nov 3, 2026",
+        headline: "US local votes in 10 states skew heavily against data-centre development",
+        summary: "Venable says 3 Nov local ballot results in 10 states were \"almost unanimously skewed against\" data-centre development. Sources differ on the count of measures.",
+        tags: [["CEO", "bg-gold"]],
+        barClass: "bar-blue", riskLevel: "LOW", riskClass: "bg-gold",
+        category: "HARDWARE & INFRASTRUCTURE", catColor: "c-blue",
+        content: `<p>Law firm Venable says "voters in <strong>10 states</strong> decided 41 local ballot measures on data center development" on 3 November, and that "These results almost unanimously skewed against data center development." It gives no pass/fail tally and says the measures "preview actions states will likely take next year". It lists charter amendments prohibiting data-centre construction in Piqua and Upper Sandusky, Ohio, and a charter amendment in Edgewater, Florida "barring new data centers from being approved, built, expanded, or operated".</p>
+<p><strong>The counts differ by source.</strong> The Next Web says voters "sided against AI data centres in all but one of 41 local ballot measures", citing Ballotpedia figures and results gathered by CNBC. Light Reading reports "an estimated 45 ballot measures" across 40 localities, with "all but one measure" successful in restricting data centres, and quotes New Street Research's David Barden saying restrictions "won or led in 39 of 45 local votes". The Next Web and Light Reading both report that 21 of the measures were in Ohio and that the one exception was Harwood, North Dakota, where a proposal to add review of industrial projects, including data centres, failed.</p>
+<p>The Next Web also says Meta plans "a $1bn data centre of up to 1.4GW" in Piqua, and reports that "Residents voted to recall the mayor and two city commissioners who backed it, Fortune reported." Venable does not mention a recall, so that point rests on The Next Web's report of Fortune. The Next Web further cites an NBC News exit poll in which "76% of voters would oppose a new data centre in their community", and Goldman Sachs chief economist Jan Hatzius: "The states where Democrats are likely to further restrict data centers account for roughly 45% of planned US data center capacity".</p>`,
+        actions: [
+          { owner: "CEO", ownerClass: "owner-ceo", text: "Ask heads of power and property units to list sites and grid assets a hyperscale or AI data-centre developer could approach, and to set out community-engagement and permitting steps before any talks." },
+          { owner: "GC", ownerClass: "owner-gc", text: "Brief the committee on the local land-use and permitting rules that would apply to a large power-intensive project near group assets." }
+        ],
+        risks: [
+          { text: "Source conflict: the number of measures is reported as 41 or an estimated 45, and the Piqua recall is reported by only one outlet citing another." },
+          { text: "Regulatory: Venable expects state-level action \"likely\" next year, and moratorium proposals are now on the watchlist." },
+          { text: "Market signal: the index table republished by La Nacion linked the 5 November selloff to worry about possible data-centre moratoriums (see the market card)." },
+          { text: "Scope: the sources do not state the binding effect or project-level consequences beyond these localities." }
+        ],
+        csuite: "Community opposition in the US is organised enough to win local charter bans. If similar projects come to the Philippines, power and land approvals and community engagement are where pressure would land; no direct group exposure is shown.",
+        links: [
+          { source: "Venable LLP", title: "Voters approve data center restrictions", url: "https://www.venable.com/insights/publications/2026/11/voters-approve-data-center-restrictions" },
+          { source: "The Next Web", title: "US voters rejected AI data centres in 40 of 41 ballot measures", url: "https://thenextweb.com/news/data-centres-us-midterms-ballot-measures" },
+          { source: "Light Reading", title: "Data centers lose at ballot box", url: "https://www.lightreading.com/data-centers/data-centers-lose-at-ballot-box" }
+        ],
+        related: ["nasdaq-ai-selloff"]
+      }
+    ]
+  }
+];
+
+const watchlist = [
+  { item: "Anthropic IPO", trigger: "Price range, roadshow, listing date. Amendment No. 1 was filed 2 Nov with the range still blank.", ref: "anthropic-s1-amendment" },
+  { item: "House letter to five frontier AI developers (Pallone, Lofgren, Raskin) on safety incidents; the CSA note says the requests are voluntary", trigger: "Responses or non-responses by 11 Nov 2026; release of any Hawley/Murphy AI Agent Accountability Act text; CLAIM Act comment outcome.", ref: null },
+  { item: "State-level data-centre moratorium proposals after the midterms", trigger: "Any bill or executive action in Texas, Ohio or Georgia; project delays named by developers.", ref: "data-centre-ballot-measures" },
+  { item: "EU draft implementing regulation on AI Act fine procedures", trigger: "Consultation close on 9 Nov 2026 (not re-verified); adoption \"planned for Q4 2026\".", ref: null },
+  { item: "EU AI Omnibus dates", trigger: "2 Dec 2026 for \"certain AI-generated content marking obligations\" for systems already on the market.", ref: null },
+  { item: "Windows Shell zero-day (CVE-2026-96951)", trigger: "Patch Tuesday, 10 Nov 2026.", ref: null },
+  { item: "DHS DeepSeek order", trigger: "Exception window about 19 Dec 2026; any Philippine or ASEAN follow-on.", ref: null },
+  { item: "OpenAI funding round", trigger: "Close, valuation, lead investor.", ref: null },
+  { item: "Microsoft Voluntary Exit Offer", trigger: "Deadline, uptake, regional support effects.", ref: null }
+];
+
+const questions = [
+  { q: "Anthropic now discloses about $895.4 billion in committed spend against $33.2 billion of nine-month revenue. Have we assessed what a supplier with that commitment profile means for our reliance on Claude, directly or through our cloud providers, and do we have an exit or substitution plan?", owner: "CFO / CIO / Procurement", ownerClass: "owner-cfo", ref: "anthropic-s1-amendment" },
+  { q: "After a one-day 5.5% Nasdaq fall led by AI data-centre stocks, which of our investments, pension assets, financing plans or vendor relationships are most sensitive to a continued AI-equity drawdown?", owner: "CFO / Treasury", ownerClass: "owner-cfo", ref: "nasdaq-ai-selloff" },
+  { q: "If a hyperscale data-centre project is proposed on or near our power or property assets, how would we assess community opposition and permitting risk of the kind US voters showed this month?", owner: "Power and property heads / GC", ownerClass: "owner-gc", ref: "data-centre-ballot-measures" },
+  { q: "When we change roles or headcount, do we record whether AI was a reason, and how would we explain that to employees as AI's stated share of job cuts rises or falls?", owner: "CHRO", ownerClass: "owner-chro", ref: "challenger-october-ai-cuts" }
+];
+
+
+const committee = { id: "committee", title: "For the Committee", icon: "📋", iconClass: "icon-purple" };
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function findCard(id){for(const s of sections)for(const c of s.cards)if(c.id===id)return{card:c,section:s};return null;}
+function findCardTitle(id){const f=findCard(id);return f?f.card.headline:id;}
+function chip(ref){return ref&&findCard(ref)?`<span class="cm-chip" onclick="openModal('${ref}')">${esc(findCard(ref).card.cid)} · ${esc(findCardTitle(ref).substring(0,42))}…</span>`:'';}
+
+function renderCommittee(si){
+  const el=document.createElement('div');
+  el.className='section';el.id='section-committee';el.style.animationDelay=`${si*0.08}s`;
+  el.innerHTML=`
+    <div class="section-header">
+      <div class="section-icon ${committee.iconClass}">${committee.icon}</div>
+      <div class="section-title">${committee.title}</div>
+      <div class="section-count">${watchlist.length} watch items · ${questions.length} questions</div>
+    </div>
+    <div class="committee-grid">
+      <div class="cm-panel">
+        <div class="cm-label">Executive Watchlist</div>
+        <ul class="cm-list">${watchlist.map(w=>`<li>${esc(w.item)}<span class="cm-trigger">${esc(w.trigger)}</span>${chip(w.ref)}</li>`).join('')}</ul>
+        <div class="cm-note">No dated news was found for several carried items this week. That may reflect search-index limits, not a quiet week.</div>
+      </div>
+      <div class="cm-panel">
+        <div class="cm-label">Questions for Management</div>
+        <ul class="cm-list">${questions.map(q=>`<li><span class="owner cm-owner ${q.ownerClass}">${esc(q.owner)}</span> ${esc(q.q)}${chip(q.ref)}</li>`).join('')}</ul>
+      </div>
+    </div>`;
+  return el;
+}
+
+function renderSections(filter='all'){
+  const area=document.getElementById('content-area');
+  area.innerHTML='';
+  const list=filter==='all'?sections:sections.filter(s=>s.id===filter);
+  list.forEach((section,si)=>{
+    const n=section.cards.length;
+    const el=document.createElement('div');
+    el.className='section';el.id=`section-${section.id}`;el.style.animationDelay=`${si*0.08}s`;
+    el.innerHTML=`
+      <div class="section-header">
+        <div class="section-icon ${section.iconClass}">${section.icon}</div>
+        <div class="section-title">${section.title}</div>
+        <div class="section-count">${n} ${n===1?'story':'stories'}</div>
+      </div>
+      <div class="cards-grid">
+        ${section.cards.map(c=>`
+          <div class="card ${c.barClass}" data-cid="${c.cid}" onclick="openModal('${c.id}')">
+            <div class="card-date">${c.date}</div>
+            <div class="card-headline">${c.headline}</div>
+            <div class="card-summary">${c.summary}</div>
+            <div class="card-tags">${c.tags.map(t=>`<span class="tag ${t[1]}">${t[0]}</span>`).join('')}</div>
+            <div class="card-bottom">
+              <span class="card-risk-badge ${c.riskClass}">Risk: ${c.riskLevel}</span>
+              <span class="card-expand-hint">↗ Deep dive</span>
+            </div>
+          </div>`).join('')}
+      </div>`;
+    area.appendChild(el);
+  });
+  if(filter==='all'||filter==='committee')area.appendChild(renderCommittee(filter==='all'?sections.length:0));
+}
+
+function openModal(cardId){
+  const f=findCard(cardId);if(!f)return;const card=f.card;
+  const cat=document.getElementById('modal-category');
+  cat.textContent=card.category;cat.className=`modal-category ${card.catColor}`;
+  document.getElementById('modal-headline').textContent=card.headline;
+  document.getElementById('modal-date').textContent=card.date;
+  document.getElementById('modal-content').innerHTML=card.content;
+  document.getElementById('panel-grid').innerHTML=`
+    <div class="panel panel-action"><div class="panel-label">✓ Executive Actions</div>
+      <ul class="panel-list">${card.actions.map(a=>`<li><span class="owner ${a.ownerClass}">${a.owner}</span> ${a.text}</li>`).join('')}</ul></div>
+    <div class="panel panel-risk"><div class="panel-label">⚠ Risks &amp; Watchouts</div>
+      <ul class="panel-list">${card.risks.map(r=>`<li>${r.text}</li>`).join('')}</ul></div>`;
+  document.getElementById('modal-csuite-text').textContent=card.csuite;
+  document.getElementById('modal-link-list').innerHTML=card.links.map(l=>`
+    <a class="modal-link" href="${l.url}" target="_blank" rel="noopener"><span class="modal-link-source">${esc(l.source)}</span><span>${esc(l.title)}</span><span class="modal-link-arrow">↗</span></a>`).join('');
+  const rel=document.getElementById('modal-related');
+  rel.style.display=card.related.length?'':'none';
+  document.getElementById('related-chips').innerHTML=card.related.map(r=>{const t=findCardTitle(r);return `<div class="related-chip" onclick="event.stopPropagation();openModal('${r}')">${esc(t.substring(0,50))}${t.length>50?'…':''}</div>`;}).join('');
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow='hidden';
+  document.querySelector('.modal-overlay').scrollTop=0;
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('active');document.body.style.overflow='';}
+document.getElementById('modal-close').addEventListener('click',closeModal);
+document.getElementById('modal-overlay').addEventListener('click',e=>{if(e.target.id==='modal-overlay')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// hero, summary, footer
+document.getElementById('hero-label').textContent=meta.label;
+document.getElementById('hero-title').innerHTML=meta.title;
+document.getElementById('hero-sub').textContent=meta.subtitle;
+document.getElementById('exec-summary').innerHTML=meta.summary;
+document.getElementById('metrics-bar').innerHTML=metrics.map(m=>`<div class="metric"><div class="metric-value">${esc(m.value)}</div><div class="metric-label">${esc(m.label)}</div></div>`).join('');
+document.getElementById('footer').innerHTML=`AI Executive Briefing — ${meta.period} · Prepared by Audit Technology and Innovations, Corporate Internal Audit, for the Audit and Risk Committee · Researched and drafted with AI assistance (Claude, by Anthropic) and reviewed by ATI · Sources verified as of ${meta.verified}`;
+
+// nav
+const navInner=document.getElementById('nav-inner');
+navInner.innerHTML=[{id:'all',title:'All Topics'},...sections,committee].map((s,i)=>`<button class="nav-btn${i===0?' active':''}" data-section="${s.id}">${s.title}</button>`).join('');
+document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderSections(btn.dataset.section);
+}));
+
+(function(){
+  const area=document.getElementById('nav-scroll-area'),L=document.getElementById('nav-scroll-left'),R=document.getElementById('nav-scroll-right');
+  function upd(){const sl=navInner.scrollLeft,max=navInner.scrollWidth-navInner.clientWidth,cl=sl>2,cr=sl<max-2;
+    L.classList.toggle('visible',cl);R.classList.toggle('visible',cr);area.classList.toggle('fade-left',cl);area.classList.toggle('fade-right',cr);}
+  L.addEventListener('click',()=>navInner.scrollBy({left:-200,behavior:'smooth'}));
+  R.addEventListener('click',()=>navInner.scrollBy({left:200,behavior:'smooth'}));
+  navInner.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);setTimeout(upd,100);upd();
+})();
+
+(function(){
+  const t=document.getElementById('theme-toggle'),h=document.documentElement;
+  try{if(localStorage.getItem('ai-briefing-theme')==='light')h.setAttribute('data-theme','light');}catch(e){}
+  t.addEventListener('click',()=>{
+    const light=h.getAttribute('data-theme')==='light';
+    if(light)h.removeAttribute('data-theme');else h.setAttribute('data-theme','light');
+    try{localStorage.setItem('ai-briefing-theme',light?'dark':'light');}catch(e){}
+  });
+})();
+
+renderSections();
+</script>
+</body>
+</html>
